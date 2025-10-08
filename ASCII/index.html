@@ -1,0 +1,28 @@
+<canvas id="canvas" width="300" height="300"></canvas>
+<h4></h4>
+<script>
+    let img = new Image()
+    img.scr = 'power.png'
+    let canvas = document.querySelector('#canvas')
+    let ctx = canvas.getContext('2d')
+    let ascii = '@$#Y!=+~- '
+
+
+    img.addEventListener('load', function(){
+        ctx.drawImage(img, 0, 0)
+        for (let j=0; j < 300; j+=5) {
+            for (let i = 0; i < 300; i+=5) {
+                let pixel = ctx.getImageData(0, 0, 1, 1).data
+                let gray = 0.299*pixel[0] + 0.587*pixel[1] + 0.114*pixel[2]
+                let index = Math.floor(gray/25.6)
+                document.querySelector('h4').innerText += ascii[index]
+                if ( i >= 295) {
+                    document.querySelector('h4').innerHTML += '<br>'
+                }
+            }
+        }
+    })
+</script>
+
+</body>
+</html>
